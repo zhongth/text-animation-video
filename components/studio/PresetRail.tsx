@@ -1,5 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
+import { useRef, useState } from "react";
+
 import type { PresetDefinition, PresetId } from "@/lib/animation/preset-types";
 
 interface PresetRailProps {
@@ -8,31 +11,108 @@ interface PresetRailProps {
   onSelect: (presetId: PresetId) => void;
 }
 
+interface PresetCardProps {
+  preset: PresetDefinition;
+  isActive: boolean;
+  onSelect: (presetId: PresetId) => void;
+}
+
+const CARD_BG_COLOR = "#ffffff";
+const CARD_TEXT_COLOR = "#000000";
+const CARD_PREVIEW_SPEED = 1;
+const CARD_PREVIEW_TIMING = 1;
+const CARD_PREVIEW_FONT_SIZE = "14px";
+
+const cardPreviewFontStyle: CSSProperties = {
+  "--live-preview-font-size": CARD_PREVIEW_FONT_SIZE,
+};
+
+const PresetCard = ({ preset, isActive, onSelect }: PresetCardProps) => {
+  const [isHoverPreviewVisible, setIsHoverPreviewVisible] = useState(false);
+  const [previewRunId, setPreviewRunId] = useState(0);
+  const isPreviewActiveRef = useRef(false);
+
+  const startHoverPreview = () => {
+    if (isPreviewActiveRef.current) {
+      return;
+    }
+
+    isPreviewActiveRef.current = true;
+    setIsHoverPreviewVisible(true);
+    setPreviewRunId((current) => current + 1);
+  };
+
+  const endHoverPreview = () => {
+    isPreviewActiveRef.current = false;
+    setIsHoverPreviewVisible(false);
+  };
+
+  return (
+    <button
+      aria-label={preset.label}
+      aria-pressed={isActive}
+      className={`relative h-20 w-44 shrink-0 snap-start overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 ${
+        isActive
+          ? "border-black bg-white shadow-[0_10px_20px_rgba(15,23,42,0.08)]"
+          : "border-slate-300 bg-white hover:border-black"
+      }`}
+      data-preset-id={preset.id}
+      type="button"
+      onBlur={endHoverPreview}
+      onClick={() => onSelect(preset.id)}
+      onFocus={startHoverPreview}
+      onMouseEnter={startHoverPreview}
+      onMouseLeave={endHoverPreview}
+    >
+      <div className="relative h-full w-full overflow-hidden">
+        <div
+          className={`absolute inset-0 z-10 grid place-items-center transition-opacity duration-150 ${
+            isHoverPreviewVisible ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        >
+          {isHoverPreviewVisible ? (
+            <div
+              key={`${preset.id}-hover-preview-${previewRunId}`}
+              className="pointer-events-none grid h-full w-full place-items-center px-1 text-center"
+              style={cardPreviewFontStyle}
+            >
+              {preset.renderLive({
+                text: preset.label,
+                textColor: CARD_TEXT_COLOR,
+                bgColor: CARD_BG_COLOR,
+                speed: CARD_PREVIEW_SPEED,
+                timing: CARD_PREVIEW_TIMING,
+                playOnce: true,
+              })}
+            </div>
+          ) : null}
+        </div>
+        <div
+          className={`relative z-0 grid h-full w-full place-items-center text-sm font-semibold tracking-tight text-black transition-opacity duration-150 ${
+            isHoverPreviewVisible ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          <span className="max-w-full truncate">{preset.label}</span>
+        </div>
+      </div>
+    </button>
+  );
+};
+
 export const PresetRail = ({ presets, activePresetId, onSelect }: PresetRailProps) => {
   return (
     <div className="no-scrollbar w-full overflow-x-auto pb-2">
-      <div className="flex min-w-max gap-3 pr-2">
+      <div className="flex min-w-max snap-x snap-mandatory gap-3 pr-2">
         {presets.map((preset) => {
           const isActive = preset.id === activePresetId;
 
           return (
-            <button
+            <PresetCard
               key={preset.id}
-              aria-pressed={isActive}
-              className={`min-h-20 min-w-44 rounded-2xl border px-4 py-3 text-left transition duration-200 ${
-                isActive
-                  ? "border-sky-300 bg-sky-50 shadow-[0_10px_25px_rgba(14,165,233,0.2)]"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
-              }`}
-              data-preset-id={preset.id}
-              type="button"
-              onClick={() => onSelect(preset.id)}
-            >
-              <div className="text-sm font-semibold text-slate-900">{preset.label}</div>
-              <div className="mt-1 max-h-8 overflow-hidden text-xs text-slate-600">
-                {preset.description}
-              </div>
-            </button>
+              isActive={isActive}
+              preset={preset}
+              onSelect={onSelect}
+            />
           );
         })}
       </div>

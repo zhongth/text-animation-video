@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { useMemo } from "react";
 
@@ -13,9 +14,11 @@ const toGlyphs = (text: string): string[] =>
   );
 
 const baseTextClass =
-  "text-balance text-center text-[clamp(42px,5vw,112px)] font-semibold leading-[1.05] tracking-tight";
+  "text-balance text-center font-semibold leading-[1.05] tracking-tight";
 const gradientAccentPrimary = "#38bdf8";
 const gradientAccentSecondary = "#f59e0b";
+const monochromeGradientAccentPrimary = "rgba(0,0,0,0.6)";
+const monochromeGradientAccentSecondary = "rgba(0,0,0,0.2)";
 const MIN_SPEED = 0.5;
 const MAX_SPEED = 2;
 const MIN_TIMING = 0.5;
@@ -35,10 +38,15 @@ const scaleDuration = (duration: number, speed: number, timing = 1): number =>
 const scaleDelay = (delay: number, speed: number, timing = 1): number =>
   (delay * normalizeTiming(timing)) / normalizeSpeed(speed);
 
+const toBaseTextStyle = (textColor: string): CSSProperties => ({
+  color: textColor,
+  fontSize: "var(--live-preview-font-size, clamp(42px,5vw,112px))",
+});
+
 const FadeUpLive = ({ text, textColor, speed, timing }: RenderProps) => (
   <motion.span
     className={baseTextClass}
-    style={{ color: textColor }}
+    style={toBaseTextStyle(textColor)}
     initial={{ opacity: 0, y: 42 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: scaleDuration(0.6, speed, timing), ease: [0.2, 0.8, 0.2, 1] }}
@@ -53,7 +61,7 @@ const StaggerLettersLive = ({ text, textColor, speed, timing }: RenderProps) => 
   return (
     <motion.span
       className={`${baseTextClass} inline-flex flex-wrap justify-center`}
-      style={{ color: textColor }}
+      style={toBaseTextStyle(textColor)}
       initial="hidden"
       animate="visible"
       variants={{
@@ -88,7 +96,10 @@ const TypewriterLive = ({ text, textColor, speed, timing, playOnce = false }: Re
   const glyphDelay = scaleDelay(0.06, speed, timing);
 
   return (
-    <span className={`${baseTextClass} inline-flex items-end whitespace-pre`} style={{ color: textColor }}>
+    <span
+      className={`${baseTextClass} inline-flex items-end whitespace-pre`}
+      style={toBaseTextStyle(textColor)}
+    >
       <span className="inline-flex">
         {glyphs.map((glyph, index) => (
           <motion.span
@@ -125,7 +136,10 @@ const BlurRevealLive = ({ text, textColor, speed, timing }: RenderProps) => {
   const glyphs = useMemo(() => toGlyphs(text), [text]);
 
   return (
-    <span className={`${baseTextClass} inline-flex flex-wrap justify-center`} style={{ color: textColor }}>
+    <span
+      className={`${baseTextClass} inline-flex flex-wrap justify-center`}
+      style={toBaseTextStyle(textColor)}
+    >
       {glyphs.map((glyph, index) => (
         <motion.span
           key={`${glyph}-${index}`}
@@ -149,8 +163,9 @@ const GradientSweepLive = ({ text, textColor, speed, timing, playOnce = false }:
   <motion.span
     className={`${baseTextClass} inline-block bg-clip-text text-transparent`}
     style={{
+      fontSize: "var(--live-preview-font-size, clamp(42px,5vw,112px))",
       backgroundImage: playOnce
-        ? `linear-gradient(100deg, ${textColor} 0%, ${textColor} 50%, ${textColor} 100%)`
+        ? `linear-gradient(100deg, ${textColor} 0%, ${monochromeGradientAccentPrimary} 24%, ${monochromeGradientAccentSecondary} 46%, ${textColor} 66%, ${monochromeGradientAccentPrimary} 100%)`
         : `linear-gradient(100deg, ${textColor} 0%, ${gradientAccentPrimary} 24%, ${gradientAccentSecondary} 46%, ${textColor} 66%, ${gradientAccentPrimary} 100%)`,
       backgroundSize: "220% 100%",
     }}
@@ -171,7 +186,10 @@ const EncryptedDecodeLive = ({ text, textColor, speed, timing }: RenderProps) =>
   const glyphDelay = scaleDelay(0.028, speed, timing);
 
   return (
-    <span className={`${baseTextClass} inline-flex flex-wrap justify-center`} style={{ color: textColor }}>
+    <span
+      className={`${baseTextClass} inline-flex flex-wrap justify-center`}
+      style={toBaseTextStyle(textColor)}
+    >
       {glyphs.map((glyph, index) => {
         const encrypted = glyph === "\u00a0" ? glyph : pickSymbol(index);
 
@@ -209,7 +227,10 @@ const SplitRiseLive = ({ text, textColor, speed, timing }: RenderProps) => {
   const words = useMemo(() => text.split(" "), [text]);
 
   return (
-    <span className={`${baseTextClass} inline-flex flex-wrap justify-center gap-x-3`} style={{ color: textColor }}>
+    <span
+      className={`${baseTextClass} inline-flex flex-wrap justify-center gap-x-3`}
+      style={toBaseTextStyle(textColor)}
+    >
       {words.map((word, index) => (
         <motion.span
           key={`${word}-${index}`}
@@ -235,7 +256,7 @@ const FlipInLive = ({ text, textColor, speed, timing }: RenderProps) => {
   return (
     <span
       className={`${baseTextClass} inline-flex flex-wrap justify-center [perspective:1200px]`}
-      style={{ color: textColor }}
+      style={toBaseTextStyle(textColor)}
     >
       {glyphs.map((glyph, index) => (
         <motion.span
@@ -259,7 +280,7 @@ const FlipInLive = ({ text, textColor, speed, timing }: RenderProps) => {
 const ScalePopLive = ({ text, textColor, speed, timing }: RenderProps) => (
   <motion.span
     className={baseTextClass}
-    style={{ color: textColor }}
+    style={toBaseTextStyle(textColor)}
     initial={{ opacity: 0, scale: 0.8, filter: "blur(7px)" }}
     animate={{
       opacity: [0, 1, 1],
@@ -280,7 +301,7 @@ const WipeRevealLive = ({ text, textColor, speed, timing }: RenderProps) => (
   <motion.span
     className={baseTextClass}
     style={{
-      color: textColor,
+      ...toBaseTextStyle(textColor),
       clipPath: "inset(0 100% 0 0)",
     }}
     initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0 }}

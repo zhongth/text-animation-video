@@ -3,6 +3,7 @@
 :root {
   --color-canvas: #ffffff;
   --color-foreground: #0b1220;
+  --live-preview-font-size: clamp(42px, 5vw, 112px);
   --font-sans: var(--font-sora);
   --font-mono: var(--font-jetbrains-mono);
 }

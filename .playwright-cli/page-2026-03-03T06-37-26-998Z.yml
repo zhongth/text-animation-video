@@ -1,0 +1,111 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - heading "Text Animation Studio" [level=1] [ref=e5]
+        - paragraph [ref=e6]: Type a short line, pick a motion style, and preview the final sequence instantly.
+      - generic [ref=e7]:
+        - generic [ref=e10]:
+          - generic [ref=e13]: Make text cinematic
+          - button "Replay effect" [ref=e14]:
+            - img [ref=e15]
+        - button "Color settings" [ref=e21] [cursor=pointer]
+        - group "Canvas actions" [ref=e25]:
+          - button "Preview animation" [ref=e26]:
+            - img [ref=e27]
+          - button "Download settings" [ref=e29]:
+            - img [ref=e30]
+      - generic [ref=e33]:
+        - generic [ref=e35]:
+          - button "Fade Up" [pressed] [ref=e36]:
+            - generic [ref=e39]: Fade Up
+          - button "Stagger Letters" [ref=e40]:
+            - generic [ref=e43]: Stagger Letters
+          - button "Typewriter" [ref=e44]:
+            - generic [ref=e47]: Typewriter
+          - button "Blur Reveal" [ref=e48]:
+            - generic [ref=e51]: Blur Reveal
+          - button "Gradient Sweep" [ref=e52]:
+            - generic [ref=e55]: Gradient Sweep
+          - button "Encrypted Decode" [ref=e56]:
+            - generic [ref=e57]:
+              - generic [ref=e107]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: "]"
+                      - generic: E
+                    - generic:
+                      - generic: ^
+                      - generic: "n"
+                    - generic:
+                      - generic: _
+                      - generic: c
+                    - generic:
+                      - generic: "?"
+                      - generic: r
+                    - generic:
+                      - generic: "["
+                      - generic: "y"
+                    - generic:
+                      - generic: "%"
+                      - generic: p
+                    - generic:
+                      - generic: "-"
+                      - generic: t
+                    - generic:
+                      - generic: ">"
+                      - generic: e
+                    - generic:
+                      - generic: )
+                      - generic: d
+                    - generic:
+                      - generic: =
+                      - generic: D
+                    - generic:
+                      - generic: <
+                      - generic: e
+                    - generic:
+                      - generic: (
+                      - generic: c
+                    - generic:
+                      - generic: "#"
+                      - generic: o
+                    - generic:
+                      - generic: +
+                      - generic: d
+                    - generic:
+                      - generic: "}"
+                      - generic: e
+              - generic [ref=e59]: Encrypted Decode
+          - button "Split Rise" [ref=e60]:
+            - generic [ref=e63]: Split Rise
+          - button "Flip In" [ref=e64]:
+            - generic [ref=e67]: Flip In
+          - button "Scale Pop" [ref=e68]:
+            - generic [ref=e71]: Scale Pop
+          - button "Wipe Reveal" [ref=e72]:
+            - generic [ref=e75]: Wipe Reveal
+        - generic [ref=e77]:
+          - generic [ref=e78]: Timing & Speed
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]:
+                - generic [ref=e82]: Speed
+                - generic [ref=e83]: 1.00x
+              - slider "Speed control" [ref=e84] [cursor=pointer]: "1"
+              - generic [ref=e85]: Controls how quickly the phrase settles in.
+            - generic [ref=e86]:
+              - generic [ref=e87]:
+                - generic [ref=e88]: Settle Timing
+                - generic [ref=e89]: 1.00x
+              - slider "Settle Timing control" [ref=e90] [cursor=pointer]: "1"
+              - generic [ref=e91]: Adjusts rise and settle pacing.
+      - generic [ref=e93]:
+        - textbox "Animation text" [ref=e94]:
+          - /placeholder: Say something sharp...
+          - text: Make text cinematic
+        - generic [ref=e95]: 19/40
+  - button "Open Next.js Dev Tools" [ref=e101] [cursor=pointer]:
+    - img [ref=e102]
+  - alert [ref=e105]
