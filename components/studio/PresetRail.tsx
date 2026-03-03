@@ -1,9 +1,12 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type {
+  CSSProperties,
+} from "react";
 import { useRef, useState } from "react";
 
 import type { PresetDefinition, PresetId } from "@/lib/animation/preset-types";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 interface PresetRailProps {
   presets: PresetDefinition[];
@@ -51,10 +54,10 @@ const PresetCard = ({ preset, isActive, onSelect }: PresetCardProps) => {
     <button
       aria-label={preset.label}
       aria-pressed={isActive}
-      className={`relative h-20 w-44 shrink-0 snap-start overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 ${
+      className={`relative h-[5.5rem] w-44 shrink-0 snap-start overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 cursor-pointer ${
         isActive
           ? "border-black bg-white shadow-[0_10px_20px_rgba(15,23,42,0.08)]"
-          : "border-slate-300 bg-white hover:border-black"
+          : "border-neutral-300 bg-white hover:border-neutral-500"
       }`}
       data-preset-id={preset.id}
       type="button"
@@ -101,8 +104,11 @@ const PresetCard = ({ preset, isActive, onSelect }: PresetCardProps) => {
 
 export const PresetRail = ({ presets, activePresetId, onSelect }: PresetRailProps) => {
   return (
-    <div className="no-scrollbar w-full overflow-x-auto pb-2">
-      <div className="flex min-w-max snap-x snap-mandatory gap-3 pr-2">
+    <ScrollArea
+      className="w-full pb-1"
+      viewportClassName="touch-pan-y"
+    >
+      <div className="flex min-w-max snap-x snap-mandatory gap-3 pr-4 pb-4">
         {presets.map((preset) => {
           const isActive = preset.id === activePresetId;
 
@@ -116,6 +122,7 @@ export const PresetRail = ({ presets, activePresetId, onSelect }: PresetRailProp
           );
         })}
       </div>
-    </div>
+      <ScrollBar className="mt-1" orientation="horizontal" />
+    </ScrollArea>
   );
 };

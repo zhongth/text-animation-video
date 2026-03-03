@@ -91,46 +91,80 @@ const StaggerLettersLive = ({ text, textColor, speed, timing }: RenderProps) => 
   );
 };
 
-const TypewriterLive = ({ text, textColor, speed, timing, playOnce = false }: RenderProps) => {
+const ElasticRtlLive = ({ text, textColor, speed, timing }: RenderProps) => {
   const glyphs = useMemo(() => toGlyphs(text), [text]);
-  const glyphDelay = scaleDelay(0.06, speed, timing);
 
   return (
     <span
-      className={`${baseTextClass} inline-flex items-end whitespace-pre`}
+      className={`${baseTextClass} inline-flex flex-wrap justify-center`}
       style={toBaseTextStyle(textColor)}
     >
-      <span className="inline-flex">
-        {glyphs.map((glyph, index) => (
+      {glyphs.map((glyph, index) => {
+        const rtlIndex = glyphs.length - index - 1;
+
+        return (
           <motion.span
             key={`${glyph}-${index}`}
             className="inline-block"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, x: 28, scale: 0.86 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{
-              duration: Math.max(scaleDuration(0.01, speed), 0.005),
-              delay: index * glyphDelay,
-              ease: "linear",
+              type: "spring",
+              stiffness: 260,
+              damping: 14,
+              mass: 0.65,
+              delay: rtlIndex * scaleDelay(0.045, speed, timing),
             }}
           >
             {glyph}
           </motion.span>
-        ))}
-      </span>
-      <motion.span
-        aria-hidden
-        className="ml-1 inline-block h-[0.95em] w-[0.09em] align-[-0.1em]"
-        style={{ backgroundColor: textColor }}
-        animate={{ opacity: [1, 0.25, 1] }}
-        transition={{
-          duration: scaleDuration(0.9, speed, timing),
-          repeat: playOnce ? 0 : Number.POSITIVE_INFINITY,
-          ease: "linear",
-        }}
-      />
+        );
+      })}
     </span>
   );
 };
+
+const FadeThroughLive = ({ text, textColor, speed, timing }: RenderProps) => (
+  <span
+    className="relative inline-grid place-items-center"
+    style={{
+      ...toBaseTextStyle(textColor),
+      lineHeight: 1.05,
+    }}
+  >
+    <motion.span
+      aria-hidden
+      className={`${baseTextClass} absolute inset-0 inline-grid place-items-center`}
+      style={{ color: textColor }}
+      initial={{ opacity: 0, scale: 0.96, filter: "blur(10px)" }}
+      animate={{
+        opacity: [0, 0.35, 0],
+        scale: [0.96, 1.02, 1.03],
+        filter: ["blur(10px)", "blur(0px)", "blur(4px)"],
+      }}
+      transition={{
+        duration: scaleDuration(0.9, speed, timing),
+        times: [0, 0.58, 1],
+        ease: "easeOut",
+      }}
+    >
+      {text}
+    </motion.span>
+    <motion.span
+      className={baseTextClass}
+      style={{ color: textColor }}
+      initial={{ opacity: 0, y: 10, scale: 1.03, filter: "blur(8px)" }}
+      animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      transition={{
+        duration: scaleDuration(0.62, speed, timing),
+        delay: scaleDelay(0.12, speed, timing),
+        ease: [0.2, 0.85, 0.2, 1],
+      }}
+    >
+      {text}
+    </motion.span>
+  </span>
+);
 
 const BlurRevealLive = ({ text, textColor, speed, timing }: RenderProps) => {
   const glyphs = useMemo(() => toGlyphs(text), [text]);
@@ -175,6 +209,26 @@ const GradientSweepLive = ({ text, textColor, speed, timing, playOnce = false }:
       duration: scaleDuration(1.6, speed, timing),
       ease: "easeInOut",
       times: [0, 0.25, 1],
+    }}
+  >
+    {text}
+  </motion.span>
+);
+
+const HighlightSweepLive = ({ text, textColor, speed, timing }: RenderProps) => (
+  <motion.span
+    className={`${baseTextClass} inline-block bg-clip-text text-transparent`}
+    style={{
+      fontSize: "var(--live-preview-font-size, clamp(42px,5vw,112px))",
+      backgroundImage: `linear-gradient(106deg, ${textColor}55 0%, ${textColor}55 40%, ${textColor} 50%, ${textColor}55 60%, ${textColor}55 100%)`,
+      backgroundSize: "240% 100%",
+    }}
+    initial={{ backgroundPosition: "120% 50%", opacity: 0 }}
+    animate={{ backgroundPosition: ["120% 50%", "0% 50%", "-120% 50%"], opacity: [0, 1, 1] }}
+    transition={{
+      duration: scaleDuration(1.45, speed, timing),
+      ease: "easeInOut",
+      times: [0, 0.22, 1],
     }}
   >
     {text}
@@ -250,6 +304,33 @@ const SplitRiseLive = ({ text, textColor, speed, timing }: RenderProps) => {
   );
 };
 
+const ConnectedMorphLive = ({ text, textColor, speed, timing }: RenderProps) => (
+  <motion.span
+    className={baseTextClass}
+    style={toBaseTextStyle(textColor)}
+    initial={{
+      opacity: 0,
+      y: 10,
+      scale: 0.92,
+      letterSpacing: "0.14em",
+      filter: "blur(8px)",
+    }}
+    animate={{
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      letterSpacing: "-0.02em",
+      filter: "blur(0px)",
+    }}
+    transition={{
+      duration: scaleDuration(0.86, speed, timing),
+      ease: [0.19, 0.9, 0.2, 1],
+    }}
+  >
+    {text}
+  </motion.span>
+);
+
 const FlipInLive = ({ text, textColor, speed, timing }: RenderProps) => {
   const glyphs = useMemo(() => toGlyphs(text), [text]);
 
@@ -318,16 +399,22 @@ export const renderLivePreset = (id: PresetId, props: RenderProps) => {
       return <FadeUpLive {...props} />;
     case "stagger-letters":
       return <StaggerLettersLive {...props} />;
-    case "typewriter":
-      return <TypewriterLive {...props} />;
+    case "elastic-rtl":
+      return <ElasticRtlLive {...props} />;
+    case "fade-through":
+      return <FadeThroughLive {...props} />;
     case "blur-reveal":
       return <BlurRevealLive {...props} />;
     case "gradient-sweep":
       return <GradientSweepLive {...props} />;
+    case "highlight-sweep":
+      return <HighlightSweepLive {...props} />;
     case "encrypted-decode":
       return <EncryptedDecodeLive {...props} />;
     case "split-rise":
       return <SplitRiseLive {...props} />;
+    case "connected-morph":
+      return <ConnectedMorphLive {...props} />;
     case "flip-in":
       return <FlipInLive {...props} />;
     case "scale-pop":

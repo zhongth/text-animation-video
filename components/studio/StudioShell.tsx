@@ -115,13 +115,13 @@ export const StudioShell = ({ initialSearch = "" }: StudioShellProps) => {
   };
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,#f8fafc_0%,#ffffff_45%,#f1f5f9_100%)] px-4 py-8 text-slate-900 md:px-8 md:py-10">
+    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,#f8fafc_0%,#ffffff_45%,#f1f5f9_100%)] px-4 py-8 text-neutral-900 md:px-8 md:py-10">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
         <header className="space-y-2 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-950 md:text-3xl">
             Text Animation Studio
           </h1>
-          <p className="text-sm text-slate-600 md:text-base">
+          <p className="text-sm text-neutral-600 md:text-base">
             Type a short line, pick a motion style, and preview the final sequence instantly.
           </p>
         </header>
@@ -163,7 +163,7 @@ export const StudioShell = ({ initialSearch = "" }: StudioShellProps) => {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-5xl rounded-[26px] border border-slate-200 bg-white/90 p-3 shadow-[0_10px_30px_rgba(15,23,42,0.1)] backdrop-blur-sm md:p-4">
+        <section className="mx-auto w-full max-w-5xl rounded-[26px] border border-neutral-200 bg-white/90 p-3 shadow-[0_10px_30px_rgba(15,23,42,0.1)] backdrop-blur-sm md:p-4">
           <PresetRail
             activePresetId={state.presetId}
             presets={PRESET_REGISTRY}
@@ -190,7 +190,7 @@ export const StudioShell = ({ initialSearch = "" }: StudioShellProps) => {
           </div>
         </section>
 
-        <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-[30px] border border-slate-200 bg-white/90 p-4 shadow-[0_16px_42px_rgba(15,23,42,0.12)] backdrop-blur-sm md:p-6">
+        <section className="mx-auto w-full max-w-3xl">
           <ChatInput
             value={state.text}
             onChange={(value) => dispatch({ type: "set_text", payload: value })}

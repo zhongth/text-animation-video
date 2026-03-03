@@ -24,9 +24,13 @@ const PRESET_DETAILS: Record<
     label: "Stagger Letters",
     description: "Character-by-character entrance with cinematic cadence.",
   },
-  typewriter: {
-    label: "Typewriter",
-    description: "Sequential reveal with blinking cursor.",
+  "elastic-rtl": {
+    label: "Elastic RTL",
+    description: "Right-to-left letter entry with springy settle.",
+  },
+  "fade-through": {
+    label: "Fade Through",
+    description: "Layered fade-through transition with smooth handoff.",
   },
   "blur-reveal": {
     label: "Blur Reveal",
@@ -36,6 +40,10 @@ const PRESET_DETAILS: Record<
     label: "Gradient Sweep",
     description: "Luminous gradient pass across the phrase.",
   },
+  "highlight-sweep": {
+    label: "Highlight Sweep",
+    description: "Monochrome highlight glides across the headline.",
+  },
   "encrypted-decode": {
     label: "Encrypted Decode",
     description: "Ciphered glyphs collapse into real copy.",
@@ -43,6 +51,10 @@ const PRESET_DETAILS: Record<
   "split-rise": {
     label: "Split Rise",
     description: "Word-level lift with subtle skew.",
+  },
+  "connected-morph": {
+    label: "Connected Morph",
+    description: "Compressed text expands and settles into final form.",
   },
   "flip-in": {
     label: "Flip In",

@@ -14,7 +14,7 @@ Text Animation Studio is a client-side Next.js app for turning short text into p
 
 - Hero 16:9 preview canvas (1920x1080)
 - Single chat-style text input with 40-character hard cap
-- 10 curated animation presets
+- 13 curated animation presets
 - Background and text color pickers
 - Contrast ratio warning (non-blocking)
 - Preview mode with 3s / 60fps Remotion playback
@@ -25,14 +25,17 @@ Text Animation Studio is a client-side Next.js app for turning short text into p
 
 1. `fade-up`
 2. `stagger-letters`
-3. `typewriter`
-4. `blur-reveal`
-5. `gradient-sweep`
-6. `encrypted-decode`
-7. `split-rise`
-8. `flip-in`
-9. `scale-pop`
-10. `wipe-reveal`
+3. `elastic-rtl`
+4. `fade-through`
+5. `blur-reveal`
+6. `gradient-sweep`
+7. `highlight-sweep`
+8. `encrypted-decode`
+9. `split-rise`
+10. `connected-morph`
+11. `flip-in`
+12. `scale-pop`
+13. `wipe-reveal`
 
 ## Scripts
 

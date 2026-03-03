@@ -79,9 +79,9 @@ describe("StudioShell integration", () => {
     });
     replaceMock.mockClear();
 
-    await userEvent.click(screen.getByRole("button", { name: /Typewriter/i }));
+    await userEvent.click(screen.getByRole("button", { name: /Fade Through/i }));
 
-    const selected = screen.getByRole("button", { name: /Typewriter/i });
+    const selected = screen.getByRole("button", { name: /Fade Through/i });
     expect(selected).toHaveAttribute("aria-pressed", "true");
 
     await userEvent.click(screen.getByRole("button", { name: "Color settings" }));
@@ -94,7 +94,7 @@ describe("StudioShell integration", () => {
     });
 
     const latestUrl = String(replaceMock.mock.calls.at(-1)?.[0] ?? "");
-    expect(latestUrl).toContain("p=typewriter");
+    expect(latestUrl).toContain("p=fade-through");
     expect(latestUrl).toContain("bg=112233");
   });
 

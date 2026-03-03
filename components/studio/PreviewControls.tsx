@@ -22,7 +22,7 @@ export const PreviewControls = ({
     <div className="flex flex-wrap items-center gap-2">
       {mode === "edit" ? (
         <button
-          className={`${buttonClass} bg-sky-300 text-slate-900 hover:bg-sky-200`}
+          className={`${buttonClass} bg-neutral-900 text-white hover:bg-neutral-700`}
           type="button"
           onClick={onPreview}
         >
@@ -52,7 +52,7 @@ export const PreviewControls = ({
 
       {mode !== "edit" ? (
         <button
-          className={`${buttonClass} border border-slate-300 bg-white text-slate-700 hover:bg-slate-100`}
+          className={`${buttonClass} border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100`}
           type="button"
           onClick={onBackToEdit}
         >

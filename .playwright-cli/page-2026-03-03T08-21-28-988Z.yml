@@ -1,0 +1,70 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - heading "Text Animation Studio" [level=1] [ref=e5]
+        - paragraph [ref=e6]: Type a short line, pick a motion style, and preview the final sequence instantly.
+      - generic [ref=e7]:
+        - generic [ref=e10]:
+          - generic [ref=e13]: Make text cinematic
+          - button "Replay effect" [ref=e14]:
+            - img [ref=e15]
+        - button "Color settings" [ref=e21] [cursor=pointer]
+        - group "Canvas actions" [ref=e25]:
+          - button "Preview animation" [ref=e26]:
+            - img [ref=e27]
+          - button "Download settings" [ref=e29]:
+            - img [ref=e30]
+      - generic [ref=e33]:
+        - generic [ref=e37]:
+          - button "Fade Up" [pressed] [ref=e38] [cursor=pointer]:
+            - generic [ref=e41]: Fade Up
+          - button "Stagger Letters" [ref=e42] [cursor=pointer]:
+            - generic [ref=e45]: Stagger Letters
+          - button "Elastic RTL" [ref=e46] [cursor=pointer]:
+            - generic [ref=e49]: Elastic RTL
+          - button "Typewriter" [ref=e50] [cursor=pointer]:
+            - generic [ref=e53]: Typewriter
+          - button "Fade Through" [ref=e54] [cursor=pointer]:
+            - generic [ref=e57]: Fade Through
+          - button "Blur Reveal" [ref=e58] [cursor=pointer]:
+            - generic [ref=e61]: Blur Reveal
+          - button "Gradient Sweep" [ref=e62] [cursor=pointer]:
+            - generic [ref=e65]: Gradient Sweep
+          - button "Highlight Sweep" [ref=e66] [cursor=pointer]:
+            - generic [ref=e69]: Highlight Sweep
+          - button "Encrypted Decode" [ref=e70] [cursor=pointer]:
+            - generic [ref=e73]: Encrypted Decode
+          - button "Split Rise" [ref=e74] [cursor=pointer]:
+            - generic [ref=e77]: Split Rise
+          - button "Connected Morph" [ref=e78] [cursor=pointer]:
+            - generic [ref=e81]: Connected Morph
+          - button "Flip In" [ref=e82] [cursor=pointer]:
+            - generic [ref=e85]: Flip In
+          - button "Scale Pop" [ref=e86] [cursor=pointer]:
+            - generic [ref=e89]: Scale Pop
+          - button "Wipe Reveal" [ref=e90] [cursor=pointer]:
+            - generic [ref=e93]: Wipe Reveal
+        - generic [ref=e95]:
+          - generic [ref=e96]: Timing & Speed
+          - generic [ref=e97]:
+            - generic [ref=e98]:
+              - generic [ref=e99]:
+                - generic [ref=e100]: Speed
+                - generic [ref=e101]: 1.00x
+              - slider "Speed control" [ref=e102] [cursor=pointer]: "1"
+              - generic [ref=e103]: Controls how quickly the phrase settles in.
+            - generic [ref=e104]:
+              - generic [ref=e105]:
+                - generic [ref=e106]: Settle Timing
+                - generic [ref=e107]: 1.00x
+              - slider "Settle Timing control" [ref=e108] [cursor=pointer]: "1"
+              - generic [ref=e109]: Adjusts rise and settle pacing.
+      - generic [ref=e112]:
+        - textbox "Animation text" [ref=e113]:
+          - /placeholder: Say something sharp...
+          - text: Make text cinematic
+        - generic [ref=e114]: 19/40
+  - button "Open Next.js Dev Tools" [ref=e120] [cursor=pointer]:
+    - img [ref=e121]
+  - alert [ref=e124]

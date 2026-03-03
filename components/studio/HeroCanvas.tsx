@@ -66,7 +66,7 @@ export const HeroCanvas = ({
   return (
     <div className="relative w-full">
       <div className="pointer-events-none absolute -inset-4 rounded-[38px] bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.15),transparent_66%)] blur-2xl" />
-      <div className="relative overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_28px_65px_rgba(15,23,42,0.14),0_3px_24px_rgba(14,165,233,0.1)]">
+      <div className="relative overflow-hidden rounded-[30px] border border-neutral-200 bg-white shadow-[0_28px_65px_rgba(15,23,42,0.14),0_3px_24px_rgba(14,165,233,0.1)]">
         <div
           className="relative w-full"
           style={{
@@ -106,7 +106,7 @@ export const HeroCanvas = ({
           </div>
           <button
             aria-label="Replay effect"
-            className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center text-slate-500 transition-transform duration-500 hover:rotate-[360deg] hover:text-slate-900"
+            className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center text-neutral-500 transition-transform duration-500 hover:rotate-[360deg] hover:text-neutral-900"
             type="button"
             onClick={onReplayEffect}
           >

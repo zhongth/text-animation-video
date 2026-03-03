@@ -1,0 +1,85 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic:
+        - heading "Welcome to Flying Lap" [level=1]
+      - generic [ref=e5]:
+        - generic:
+          - paragraph: Select your team
+          - generic:
+            - img
+            - img
+        - generic [ref=e9]:
+          - generic [ref=e10]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Oracle Red Bull Racing"
+                  - generic: Red Bull
+          - generic [ref=e11]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Scuderia Ferrari"
+                  - generic: Ferrari
+          - generic [ref=e12]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "McLaren F1 Team"
+                  - generic: McLaren
+          - generic [ref=e13]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Mercedes-AMG Petronas F1"
+                  - generic: Mercedes
+          - generic [ref=e14]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Aston Martin Aramco F1"
+                  - generic: Aston Martin
+          - generic [ref=e15]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "BWT Alpine F1 Team"
+                  - generic: Alpine
+          - generic [ref=e16]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Williams Racing"
+                  - generic: Williams
+          - generic [ref=e17]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Visa Cash App RB F1 Team"
+                  - generic: RB
+          - generic [ref=e18]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Stake F1 Team Kick Sauber"
+                  - generic: Sauber
+          - generic [ref=e19]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - img "MoneyGram Haas F1 Team"
+                  - generic: Haas
+  - button "Open Next.js Dev Tools" [ref=e25] [cursor=pointer]:
+    - img [ref=e26]
+  - alert [ref=e29]

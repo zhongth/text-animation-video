@@ -294,7 +294,7 @@ export const ColorPicker = ({
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         aria-label="Color settings"
-        className="group relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-neutral-300 transition hover:border-slate-400"
+        className="group relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-neutral-300 transition hover:border-neutral-400"
         type="button"
         onClick={() =>
           setIsOpen((current) => {
@@ -323,7 +323,7 @@ export const ColorPicker = ({
         {isOpen ? (
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="absolute bottom-full left-0 z-20 mb-2 w-[340px] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl"
+            className="absolute bottom-full left-0 z-20 mb-2 w-[340px] rounded-2xl border border-neutral-200 bg-white p-3 shadow-xl"
             exit={{ opacity: 0, scale: 0.98, y: -4 }}
             initial={{ opacity: 0, scale: 0.98, y: -4 }}
             transition={{ duration: 0.16 }}
@@ -332,23 +332,23 @@ export const ColorPicker = ({
               <div
                 className={`w-full cursor-pointer rounded-xl border px-3 py-2 text-left transition ${
                   activeTarget === "background"
-                    ? "border-sky-300 bg-sky-50"
-                    : "border-slate-200 bg-white hover:bg-slate-50"
+                    ? "border-neutral-900 bg-neutral-100"
+                    : "border-neutral-200 bg-white hover:bg-neutral-50"
                 }`}
                 onClick={() => setActiveTarget("background")}
               >
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-600">
                     Background
                   </span>
                   <span
-                    className="h-4 w-4 rounded-full border border-slate-300"
+                    className="h-4 w-4 rounded-full border border-neutral-300"
                     style={{ backgroundColor: backgroundInput }}
                   />
                 </div>
                 <input
                   aria-label="Background color"
-                  className="w-full rounded-md border border-slate-200 px-2 py-1 font-mono text-xs text-slate-700 focus:border-slate-400 focus:outline-none"
+                  className="w-full rounded-md border border-neutral-200 px-2 py-1 font-mono text-xs text-neutral-700 focus:border-neutral-400 focus:outline-none"
                   type="text"
                   value={backgroundInput.toUpperCase()}
                   onChange={(event) => handleInputChange("background", event)}
@@ -359,23 +359,23 @@ export const ColorPicker = ({
               <div
                 className={`w-full cursor-pointer rounded-xl border px-3 py-2 text-left transition ${
                   activeTarget === "text"
-                    ? "border-sky-300 bg-sky-50"
-                    : "border-slate-200 bg-white hover:bg-slate-50"
+                    ? "border-neutral-900 bg-neutral-100"
+                    : "border-neutral-200 bg-white hover:bg-neutral-50"
                 }`}
                 onClick={() => setActiveTarget("text")}
               >
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-600">
                     Text
                   </span>
                   <span
-                    className="h-4 w-4 rounded-full border border-slate-300"
+                    className="h-4 w-4 rounded-full border border-neutral-300"
                     style={{ backgroundColor: textInput }}
                   />
                 </div>
                 <input
                   aria-label="Text color"
-                  className="w-full rounded-md border border-slate-200 px-2 py-1 font-mono text-xs text-slate-700 focus:border-slate-400 focus:outline-none"
+                  className="w-full rounded-md border border-neutral-200 px-2 py-1 font-mono text-xs text-neutral-700 focus:border-neutral-400 focus:outline-none"
                   type="text"
                   value={textInput.toUpperCase()}
                   onChange={(event) => handleInputChange("text", event)}
@@ -433,7 +433,7 @@ export const ColorPicker = ({
                   <button
                     key={presetHex}
                     aria-label={`${activeTarget} preset ${presetHex}`}
-                    className="relative h-8 w-8 rounded-full border border-slate-200"
+                    className="relative h-8 w-8 rounded-full border border-neutral-200"
                     style={{ backgroundColor: presetHex }}
                     type="button"
                     onClick={() => {
@@ -461,7 +461,7 @@ export const ColorPicker = ({
               className={`mt-3 rounded-lg border px-3 py-2 text-xs ${
                 isLowContrast
                   ? "border-amber-300/70 bg-amber-50 text-amber-700"
-                  : "border-slate-200 bg-slate-50 text-slate-700"
+                  : "border-neutral-200 bg-neutral-50 text-neutral-700"
               }`}
             >
               <div>

@@ -55,11 +55,22 @@ export const PRESET_CONTROL_DEFINITIONS: Record<PresetId, PresetControlDefinitio
       defaultValue: 1,
     },
   },
-  typewriter: {
-    speed: createSpeedControl("Controls overall typing pace."),
+  "elastic-rtl": {
+    speed: createSpeedControl("Controls right-to-left letter entrance speed."),
     timing: {
-      label: "Key Interval",
-      hint: "Adjusts delay between typed characters.",
+      label: "Elastic Stagger",
+      hint: "Adjusts delay between incoming letters.",
+      min: 0.5,
+      max: 2,
+      step: 0.05,
+      defaultValue: 1,
+    },
+  },
+  "fade-through": {
+    speed: createSpeedControl("Controls fade-through transition speed."),
+    timing: {
+      label: "Through Blend",
+      hint: "Adjusts overlap between outgoing and incoming layers.",
       min: 0.6,
       max: 1.8,
       step: 0.05,
@@ -88,6 +99,17 @@ export const PRESET_CONTROL_DEFINITIONS: Record<PresetId, PresetControlDefinitio
       defaultValue: 1,
     },
   },
+  "highlight-sweep": {
+    speed: createSpeedControl("Controls monochrome highlight velocity."),
+    timing: {
+      label: "Sweep Width",
+      hint: "Adjusts width and travel of the highlight band.",
+      min: 0.6,
+      max: 1.9,
+      step: 0.05,
+      defaultValue: 1,
+    },
+  },
   "encrypted-decode": {
     speed: createSpeedControl("Controls total decode speed."),
     timing: {
@@ -106,6 +128,17 @@ export const PRESET_CONTROL_DEFINITIONS: Record<PresetId, PresetControlDefinitio
       hint: "Adjusts delay between word animations.",
       min: 0.5,
       max: 2,
+      step: 0.05,
+      defaultValue: 1,
+    },
+  },
+  "connected-morph": {
+    speed: createSpeedControl("Controls morph and settle speed."),
+    timing: {
+      label: "Morph Settle",
+      hint: "Adjusts compression-to-final settling duration.",
+      min: 0.6,
+      max: 1.7,
       step: 0.05,
       defaultValue: 1,
     },

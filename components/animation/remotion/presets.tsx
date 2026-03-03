@@ -35,6 +35,13 @@ const settleSpring = (frame: number, fps: number, delay = 0): number =>
     config: { damping: 18, stiffness: 160, mass: 0.8 },
   });
 
+const elasticSpring = (frame: number, fps: number, delay = 0): number =>
+  spring({
+    frame: Math.max(0, frame - delay),
+    fps,
+    config: { damping: 12, stiffness: 220, mass: 0.65 },
+  });
+
 const normalizeSpeed = (speed: number): number => Math.min(Math.max(speed, MIN_SPEED), MAX_SPEED);
 
 const normalizeTiming = (timing: number): number =>
@@ -99,37 +106,102 @@ const StaggerLettersRemotion = ({
   );
 };
 
-const TypewriterRemotion = ({
+const ElasticRtlRemotion = ({
   text,
   textColor,
   frame,
-  totalFrames,
+  fps,
   speed,
   timing,
 }: RemotionRenderProps) => {
+  const glyphs = toGlyphs(text);
   const playhead = toPlayhead(frame, speed);
   const timingScale = normalizeTiming(timing);
-  const visibleCount = Math.floor(
-    interpolate(playhead, [0, Math.floor(totalFrames * 0.55 * timingScale)], [0, Math.max(text.length, 1)], {
-      extrapolateRight: "clamp",
-    }),
-  );
-
-  const caretVisible = Math.floor(playhead / Math.max(2, 8 * timingScale)) % 2 === 0;
 
   return (
-    <span style={{ ...baseStyle, color: textColor, whiteSpace: "pre" }}>
-      {text.slice(0, visibleCount) || " "}
+    <span style={{ ...baseStyle, color: textColor }}>
+      {glyphs.map((glyph, index) => {
+        const rtlIndex = glyphs.length - index - 1;
+        const progress = elasticSpring(playhead, fps, rtlIndex * 3 * timingScale);
+
+        return (
+          <span
+            key={`${glyph}-${index}`}
+            style={{
+              display: "inline-block",
+              opacity: interpolate(progress, [0, 1], [0, 1], {
+                extrapolateRight: "clamp",
+              }),
+              transform: `translateX(${interpolate(progress, [0, 1], [26, 0], {
+                extrapolateRight: "clamp",
+              })}px) scale(${interpolate(progress, [0, 1], [0.86, 1], {
+                extrapolateRight: "clamp",
+              })})`,
+            }}
+          >
+            {glyph}
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
+const FadeThroughRemotion = ({ text, textColor, frame, speed, timing }: RemotionRenderProps) => {
+  const playhead = toPlayhead(frame, speed);
+  const timingScale = normalizeTiming(timing);
+
+  const ghostOpacity = interpolate(
+    playhead,
+    [0, 20 * timingScale, 42 * timingScale],
+    [0, 0.35, 0],
+    { extrapolateRight: "clamp" },
+  );
+  const mainProgress = interpolate(playhead, [8 * timingScale, 32 * timingScale], [0, 1], {
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <span
+      style={{
+        ...baseStyle,
+        position: "relative",
+        display: "inline-grid",
+        placeItems: "center",
+        color: textColor,
+      }}
+    >
+      <span
+        aria-hidden
+        style={{
+          position: "absolute",
+          inset: 0,
+          display: "inline-grid",
+          placeItems: "center",
+          opacity: ghostOpacity,
+          transform: `scale(${interpolate(playhead, [0, 20 * timingScale, 42 * timingScale], [0.96, 1.02, 1.03], {
+            extrapolateRight: "clamp",
+          })})`,
+          filter: `blur(${interpolate(playhead, [0, 20 * timingScale, 42 * timingScale], [10, 0, 4], {
+            extrapolateRight: "clamp",
+          })}px)`,
+        }}
+      >
+        {text}
+      </span>
       <span
         style={{
-          display: "inline-block",
-          width: 5,
-          height: "0.92em",
-          marginLeft: 4,
-          opacity: caretVisible ? 1 : 0.2,
-          backgroundColor: textColor,
+          opacity: mainProgress,
+          transform: `translateY(${interpolate(mainProgress, [0, 1], [10, 0])}px) scale(${interpolate(
+            mainProgress,
+            [0, 1],
+            [1.03, 1],
+          )})`,
+          filter: `blur(${interpolate(mainProgress, [0, 1], [8, 0])}px)`,
         }}
-      />
+      >
+        {text}
+      </span>
     </span>
   );
 };
@@ -203,6 +275,33 @@ const GradientSweepRemotion = ({
   );
 };
 
+const HighlightSweepRemotion = ({ text, textColor, frame, totalFrames, speed, timing }: RemotionRenderProps) => {
+  const playhead = toPlayhead(frame, speed);
+  const timingScale = normalizeTiming(timing);
+  const sweep = interpolate(playhead, [0, totalFrames * timingScale], [120, -120], {
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <span
+      style={{
+        ...baseStyle,
+        backgroundImage: `linear-gradient(106deg, ${textColor}55 0%, ${textColor}55 40%, ${textColor} 50%, ${textColor}55 60%, ${textColor}55 100%)`,
+        backgroundSize: "240% 100%",
+        backgroundPosition: `${sweep}% 50%`,
+        WebkitBackgroundClip: "text",
+        backgroundClip: "text",
+        color: "transparent",
+        opacity: interpolate(playhead, [0, 12 * timingScale], [0, 1], {
+          extrapolateRight: "clamp",
+        }),
+      }}
+    >
+      {text}
+    </span>
+  );
+};
+
 const EncryptedDecodeRemotion = ({ text, textColor, frame, speed, timing }: RemotionRenderProps) => {
   const glyphs = toGlyphs(text);
   const playhead = toPlayhead(frame, speed);
@@ -267,6 +366,33 @@ const SplitRiseRemotion = ({
           </span>
         );
       })}
+    </span>
+  );
+};
+
+const ConnectedMorphRemotion = ({ text, textColor, frame, speed, timing }: RemotionRenderProps) => {
+  const playhead = toPlayhead(frame, speed);
+  const timingScale = normalizeTiming(timing);
+  const progress = interpolate(playhead, [0, 34 * timingScale], [0, 1], {
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <span
+      style={{
+        ...baseStyle,
+        color: textColor,
+        opacity: progress,
+        transform: `translateY(${interpolate(progress, [0, 1], [10, 0])}px) scale(${interpolate(
+          progress,
+          [0, 1],
+          [0.92, 1],
+        )})`,
+        letterSpacing: `${interpolate(progress, [0, 1], [0.14, -0.02])}em`,
+        filter: `blur(${interpolate(progress, [0, 1], [8, 0])}px)`,
+      }}
+    >
+      {text}
     </span>
   );
 };
@@ -371,16 +497,22 @@ export const renderRemotionPreset = (id: PresetId, props: RemotionRenderProps) =
       return <FadeUpRemotion {...props} />;
     case "stagger-letters":
       return <StaggerLettersRemotion {...props} />;
-    case "typewriter":
-      return <TypewriterRemotion {...props} />;
+    case "elastic-rtl":
+      return <ElasticRtlRemotion {...props} />;
+    case "fade-through":
+      return <FadeThroughRemotion {...props} />;
     case "blur-reveal":
       return <BlurRevealRemotion {...props} />;
     case "gradient-sweep":
       return <GradientSweepRemotion {...props} />;
+    case "highlight-sweep":
+      return <HighlightSweepRemotion {...props} />;
     case "encrypted-decode":
       return <EncryptedDecodeRemotion {...props} />;
     case "split-rise":
       return <SplitRiseRemotion {...props} />;
+    case "connected-morph":
+      return <ConnectedMorphRemotion {...props} />;
     case "flip-in":
       return <FlipInRemotion {...props} />;
     case "scale-pop":
