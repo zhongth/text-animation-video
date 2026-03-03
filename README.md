@@ -1,6 +1,6 @@
 # Text Animation Studio
 
-Text Animation Studio is a client-side Next.js app for turning short text into premium animated video previews.
+Text Animation Studio is a Next.js app for turning short text into premium animated video previews, with local MP4 export support for development.
 
 ## Stack
 
@@ -20,6 +20,7 @@ Text Animation Studio is a client-side Next.js app for turning short text into p
 - Preview mode with 3s / 60fps Remotion playback
 - Single-play behavior with `Replay from start`
 - URL query persistence (`t`, `p`, `bg`, `fg`)
+- Local server-side MP4 render + download (`POST /api/render-video`)
 
 ## Animation Presets
 

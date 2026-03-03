@@ -1,5 +1,3 @@
-"use client";
-
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 
 import type { PresetId } from "@/lib/animation/preset-types";

@@ -38,12 +38,30 @@ const initializeStudioState = (initialSearch: string) => {
   return studioReducer(baseState, { type: "hydrate", payload: parsedState });
 };
 
+const parseFilenameFromContentDisposition = (
+  contentDisposition: string | null,
+): string | null => {
+  if (!contentDisposition) {
+    return null;
+  }
+
+  const encodedMatch = contentDisposition.match(/filename\*=UTF-8''([^;]+)/i);
+  if (encodedMatch?.[1]) {
+    return decodeURIComponent(encodedMatch[1]);
+  }
+
+  const basicMatch = contentDisposition.match(/filename="?([^";]+)"?/i);
+  return basicMatch?.[1] ?? null;
+};
+
 export const StudioShell = ({ initialSearch = "" }: StudioShellProps) => {
   const router = useRouter();
   const pathname = usePathname();
 
   const [state, dispatch] = useReducer(studioReducer, initialSearch, initializeStudioState);
   const [previewSession, setPreviewSession] = useState(0);
+  const [isDownloadingVideo, setIsDownloadingVideo] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
   const activeControls = getPresetControls(state);
 
   useEffect(() => {
@@ -93,25 +111,59 @@ export const StudioShell = ({ initialSearch = "" }: StudioShellProps) => {
     setPreviewSession((current) => current + 1);
   };
 
-  const handleDownloadSettings = () => {
-    const payload = {
-      text: state.text,
-      presetId: state.presetId,
-      bgColor: state.bgColor,
-      textColor: state.textColor,
-      controlsByPreset: state.controlsByPreset,
-    };
+  const handleDownloadVideo = async () => {
+    if (isDownloadingVideo) {
+      return;
+    }
 
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json",
-    });
+    setDownloadError(null);
+    setIsDownloadingVideo(true);
 
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "text-animation-settings.json";
-    anchor.click();
-    URL.revokeObjectURL(url);
+    try {
+      const response = await fetch("/api/render-video", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          text: state.text,
+          presetId: state.presetId,
+          bgColor: state.bgColor,
+          textColor: state.textColor,
+          speed: activeControls.speed,
+          timing: activeControls.timing,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorPayload = (await response.json().catch(() => null)) as
+          | { message?: string }
+          | null;
+
+        throw new Error(
+          errorPayload?.message ??
+            "Failed to render video. Check the server logs and try again.",
+        );
+      }
+
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download =
+        parseFilenameFromContentDisposition(response.headers.get("content-disposition")) ??
+        "text-animation.mp4";
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      setDownloadError(
+        error instanceof Error
+          ? error.message
+          : "Failed to render video. Check the server logs and try again.",
+      );
+    } finally {
+      setIsDownloadingVideo(false);
+    }
   };
 
   return (
@@ -157,11 +209,17 @@ export const StudioShell = ({ initialSearch = "" }: StudioShellProps) => {
           <div className="absolute left-full top-2 ml-3">
             <CanvasActions
               mode={state.mode}
-              onDownload={handleDownloadSettings}
+              isDownloading={isDownloadingVideo}
+              onDownload={handleDownloadVideo}
               onPreview={handlePreviewStart}
             />
           </div>
         </section>
+        {downloadError ? (
+          <p className="mx-auto mt-2 text-sm text-rose-600" role="alert">
+            {downloadError}
+          </p>
+        ) : null}
 
         <section className="mx-auto w-full max-w-5xl rounded-[26px] border border-neutral-200 bg-white/90 p-3 shadow-[0_10px_30px_rgba(15,23,42,0.1)] backdrop-blur-sm md:p-4">
           <PresetRail
